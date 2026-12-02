@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Terrasse Botanica — imaginez une terrasse vivante, généreuse et naturellement à vous.">
+  <title>Terrasse Botanica — Un jardin à ciel ouvert</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20342a;
+      --muted: #647166;
+      --green: #355d43;
+      --green-dark: #203d2c;
+      --lime: #d7e7b6;
+      --paper: #f4f1e8;
+      --white: #fffdf8;
+      --line: rgba(32, 52, 42, .15);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header { position: absolute; z-index: 2; inset: 0 0 auto; color: var(--white); }
+    .nav { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: .88rem; }
+    .nav-links a:not(.nav-cta) { opacity: .88; transition: opacity .2s; }
+    .nav-links a:not(.nav-cta):hover { opacity: 1; }
+    .nav-cta { padding: 12px 18px; border: 1px solid rgba(255,255,255,.75); border-radius: 99px; transition: background .2s, color .2s; }
+    .nav-cta:hover { color: var(--green-dark); background: var(--white); }
+    .menu-toggle { display: none; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .hero { min-height: 760px; min-height: min(860px, 100svh); position: relative; display: flex; align-items: center; overflow: hidden; color: var(--white); background: #385344; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,35,25,.76) 0%, rgba(17,35,25,.5) 42%, rgba(17,35,25,.08) 100%), linear-gradient(0deg, rgba(17,35,25,.3), transparent 40%); }
+    .hero-content { position: relative; z-index: 1; padding-top: 85px; max-width: 700px; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 22px; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 23px; font-family: var(--serif); font-size: clamp(3.6rem, 8vw, 7.6rem); font-weight: 400; letter-spacing: -.055em; line-height: .96; }
+    .hero-copy { max-width: 475px; margin-bottom: 32px; color: rgba(255,255,255,.84); font-size: 1.06rem; line-height: 1.75; }
+    .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; font-size: .9rem; font-weight: 650; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-light { color: var(--green-dark); background: var(--white); }
+    .button-light:hover { background: var(--lime); }
+    .button-dark { color: white; background: var(--green); }
+    .button-dark:hover { background: var(--green-dark); }
+    .arrow { font-size: 1.15rem; line-height: 1; }
+    .hero-note { position: absolute; right: 0; bottom: 40px; z-index: 1; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.85); font-size: .78rem; letter-spacing: .06em; }
+    .hero-note::before { content: ""; width: 42px; height: 1px; background: currentColor; }
+
+    .intro { padding: 116px 0 124px; }
+    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; align-items: start; }
+    .section-label { margin-bottom: 20px; color: var(--green); font-size: .73rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin-bottom: 24px; font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.7rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+    .intro-text { max-width: 570px; padding-top: 31px; color: var(--muted); font-size: 1.05rem; line-height: 1.85; }
+    .intro-text p:last-child { margin-bottom: 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .stat strong { display: block; margin-bottom: 7px; color: var(--green); font-family: var(--serif); font-size: 2rem; font-weight: 400; }
+    .stat span { color: var(--muted); font-size: .79rem; }
+
+    .visual { padding: 0 0 118px; }
+    .visual-frame { position: relative; min-height: 570px; overflow: hidden; border-radius: 5px; background: #8d9d7c; }
+    .visual-frame img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+    .visual-caption { position: absolute; right: 24px; bottom: 24px; max-width: 300px; padding: 20px 22px; color: var(--ink); background: var(--white); }
+    .visual-caption span { display: block; margin-bottom: 8px; color: var(--green); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .visual-caption p { margin: 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+
+    .principles { padding: 106px 0 118px; color: var(--white); background: var(--green-dark); }
+    .principles-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 59px; }
+    .principles .section-label { color: var(--lime); }
+    .principles h2 { max-width: 620px; margin-bottom: 0; }
+    .principles-intro { max-width: 330px; margin-bottom: 5px; color: rgba(255,255,255,.68); font-size: .95rem; line-height: 1.75; }
+    .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.23); }
+    .principle { padding: 28px 30px 0 0; }
+    .principle + .principle { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.23); }
+    .principle-number { display: block; margin-bottom: 35px; color: var(--lime); font-family: var(--serif); font-size: 1.1rem; }
+    .principle h3 { margin-bottom: 11px; font-family: var(--serif); font-size: 1.65rem; font-weight: 400; }
+    .principle p { max-width: 300px; margin: 0; color: rgba(255,255,255,.68); font-size: .9rem; line-height: 1.75; }
+
+    .cta { padding: 120px 0; text-align: center; }
+    .cta .section-label { margin-bottom: 19px; }
+    .cta h2 { max-width: 740px; margin: 0 auto 20px; }
+    .cta-copy { max-width: 480px; margin: 0 auto 29px; color: var(--muted); line-height: 1.75; }
+
+    footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .78rem; }
+    .footer-brand { color: var(--ink); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 560px); }
+      .nav { min-height: 72px; }
+      .menu-toggle { display: block; padding: 10px 0 10px 10px; font-size: .9rem; }
+      .nav-links { position: absolute; top: 72px; right: 18px; left: 18px; display: none; align-items: stretch; gap: 0; padding: 10px 18px; color: var(--ink); background: var(--white); box-shadow: 0 12px 25px rgba(0,0,0,.14); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 14px 0; }
+      .nav-links .nav-cta { margin: 6px 0 10px; padding: 12px 16px; text-align: center; color: white; background: var(--green); border-color: var(--green); }
+      .hero { min-height: 740px; min-height: 92svh; }
+      .hero-image { object-position: 58% center; }
+      .hero-content { padding-top: 100px; }
+      h1 { font-size: clamp(3.4rem, 15vw, 5.5rem); }
+      .hero-copy { max-width: 380px; font-size: .98rem; }
+      .hero-note { bottom: 24px; }
+      .intro { padding: 82px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 0; }
+      .intro-text { padding-top: 0; }
+      .stats { gap: 12px; }
+      .stat strong { font-size: 1.65rem; }
+      .stat span { font-size: .73rem; }
+      .visual { padding-bottom: 82px; }
+      .visual-frame { min-height: 440px; }
+      .visual-caption { right: 14px; bottom: 14px; left: 14px; max-width: none; }
+      .principles { padding: 82px 0; }
+      .principles-heading { display: block; margin-bottom: 38px; }
+      .principles-intro { margin-top: 19px; }
+      .principle-grid { grid-template-columns: 1fr; }
+      .principle, .principle + .principle { padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.23); border-left: 0; }
+      .principle-number { margin-bottom: 18px; }
+      .cta { padding: 86px 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Terrasse Botanica, accueil">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>Terrasse Botanica</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <div class="nav-links" id="navigation">
+        <a href="#vision">La vision</a>
+        <a href="#ambiance">L'ambiance</a>
+        <a href="#approche">Notre approche</a>
+        <a class="nav-cta" href="#contact">Parlons de votre projet <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85" alt="Terrasse végétalisée et lumineuse, aménagée comme un jardin" fetchpriority="high">
+      <div class="hero-content shell">
+        <p class="eyebrow">Un jardin à ciel ouvert</p>
+        <h1 id="hero-title">La nature<br>prend place.</h1>
+        <p class="hero-copy">Une terrasse pensée comme une respiration. Des matières naturelles, des feuillages généreux et un lieu qui vous ressemble.</p>
+        <a class="button button-light" href="#vision">Découvrir l'univers <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note shell">Un nouvel art de vivre dehors</div>
+    </section>
+
+    <section class="intro shell" id="vision" aria-labelledby="vision-title">
+      <div class="intro-grid">
+        <div>
+          <p class="section-label">La vision Botanica</p>
+          <h2 id="vision-title">Plus qu'une terrasse, un lieu vivant.</h2>
+        </div>
+        <div class="intro-text">
+          <p>Et si votre extérieur devenait la pièce préférée de la maison ? Terrasse Botanica imagine des espaces où le végétal, l'architecture et les instants du quotidien s'accordent naturellement.</p>
+          <p>Une composition équilibrée, des textures qui invitent au toucher, une lumière qui évolue au fil des heures. Tout simplement, un endroit où l'on se sent bien.</p>
+          <div class="stats" aria-label="Les engagements Botanica">
+            <div class="stat"><strong>01</strong><span>Un lieu pensé pour vous</span></div>
+            <div class="stat"><strong>100%</strong><span>À l'écoute de vos envies</span></div>
+            <div class="stat"><strong>4 saisons</strong><span>Une beauté qui évolue</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual shell" id="ambiance" aria-label="Ambiance de la terrasse">
+      <div class="visual-frame">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85" alt="Espace extérieur chaleureux entouré de plantes et de matériaux naturels" loading="lazy">
+        <div class="visual-caption">
+          <span>L'esprit du lieu</span>
+          <p>Des lignes douces. Des matières sincères. Du vivant, partout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles" id="approche" aria-labelledby="approche-title">
+      <div class="shell">
+        <div class="principles-heading">
+          <div>
+            <p class="section-label">Notre approche</p>
+            <h2 id="approche-title">Le beau, avec du sens.</h2>
+          </div>
+          <p class="principles-intro">Chaque choix contribue à créer un extérieur aussi accueillant que durable, à la mesure de votre quotidien.</p>
+        </div>
+        <div class="principle-grid">
+          <article class="principle">
+            <span class="principle-number">01 / Écouter</span>
+            <h3>Votre façon de vivre</h3>
+            <p>Un espace réussi commence par vos envies, vos habitudes et les petits moments que vous souhaitez y faire grandir.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-number">02 / Composer</span>
+            <h3>Le végétal en équilibre</h3>
+            <p>Volumes, couleurs et matières dialoguent pour donner du caractère à la terrasse sans jamais perdre en simplicité.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-number">03 / Faire durer</span>
+            <h3>Une beauté vivante</h3>
+            <p>Des choix réfléchis et une attention portée aux saisons pour profiter de votre jardin au fil du temps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <p class="section-label">Et si on imaginait la vôtre ?</p>
+        <h2 id="contact-title">Votre prochain endroit préféré est dehors.</h2>
+        <p class="cta-copy">Un balcon à transformer, une terrasse à réinventer ou simplement une idée à faire pousser ? Le premier pas commence ici.</p>
+        <a class="button button-dark" href="mailto:bonjour@terrassebotanica.fr">Parlons de votre projet <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner shell">
+      <a class="footer-brand" href="#accueil">Terrasse Botanica</a>
+      <span>Un jardin à ciel ouvert · <span id="year"></span></span>
+      <a href="mailto:bonjour@terrassebotanica.fr">bonjour@terrassebotanica.fr</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isExpanded));
+      navigation.classList.toggle('is-open', !isExpanded);
+    });
+
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('is-open');
+      }
+    });
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
