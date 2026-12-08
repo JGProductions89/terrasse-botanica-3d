@@ -128,10 +128,11 @@
     <button class="btn on" id="windBtn">💨 Vent</button>
     <button class="btn iconbtn" id="snapBtn" title="Enregistrer une photo">📷</button>
     <button class="btn" id="qBtn" title="Qualité">⚡ Haute</button>
+    <button class="btn iconbtn" id="fsBtn" title="Plein écran (F)">⛶</button>
   </div>
 </div>
 
-<div id="hint">🖱️ Glisser : pivoter · Molette : zoom · Clic droit : déplacer</div>
+<div id="hint">🖱️ Glisser : pivoter · Molette : zoom · Clic droit : déplacer · F : plein écran</div>
 <div id="snapFlash"></div>
 
 <div id="loading">
@@ -60567,6 +60568,33 @@ function setQuality(q) {
   onResize();
 }
 qBtn.addEventListener('click', () => setQuality(state.quality === 'haute' ? 'perf' : 'haute'));
+
+const fsBtn = document.getElementById('fsBtn');
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function toggleFullscreen() {
+  const root = document.documentElement;
+  if (isFullscreen()) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } else {
+    (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+}
+fsBtn.addEventListener('click', toggleFullscreen);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') {
+    if (!e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
+  }
+});
+function onFullscreenChange() {
+  const fs = isFullscreen();
+  fsBtn.classList.toggle('on', fs);
+  fsBtn.textContent = fs ? '🗗' : '⛶';
+  setTimeout(onResize, 80);
+}
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
 const snapBtn = document.getElementById('snapBtn');
 snapBtn.addEventListener('click', () => {
