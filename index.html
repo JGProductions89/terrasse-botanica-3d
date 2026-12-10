@@ -61786,22 +61786,19 @@ const potSoil = new Mesh(new CircleGeometry(0.36, 20), matSoil);
 potSoil.rotation.x = -Math.PI / 2;
 potSoil.position.y = 0.575;
 tree.add(potSoil);
-const trunkA = new Mesh(new CylinderGeometry(0.075, 0.115, 0.85, 10), matBark);
-trunkA.position.y = 1.0; trunkA.castShadow = true;
-tree.add(trunkA);
-const trunkB = new Mesh(new CylinderGeometry(0.05, 0.078, 0.75, 9), matBark);
-trunkB.position.set(0.05, 1.75, 0.02);
-trunkB.rotation.z = 0.12; trunkB.castShadow = true;
-tree.add(trunkB);
+const trunk = new Mesh(new CylinderGeometry(0.055, 0.125, 2.15, 12), matBark);
+trunk.position.set(0.035, 1.63, 0.01);
+trunk.rotation.z = -0.02; trunk.castShadow = true;
+tree.add(trunk);
 const crown = new Group();
 crown.position.set(0.1, 2.2, 0);
 crown.scale.setScalar(1.14);
 tree.add(crown);
 [[-0.5, 0.35, 0.2, 0.5], [0.45, 0.3, -0.25, 0.55], [0.05, 0.62, 0.15, 0.48]].forEach(([x, y, z, r]) => {
-  crown.add(tube(new Vector3(-0.1, -0.12, 0), new Vector3(x, y, z), 0.04, 0.02, matBark));
+  crown.add(tube(new Vector3(0, 0.1, 0), new Vector3(x, y, z), 0.04, 0.02, matBark));
 });
 [
-  [0, 0.55, 0, 0.82], [-0.52, 0.32, 0.18, 0.5], [0.5, 0.28, -0.28, 0.55],
+  [0, 0.55, 0, 0.82], [-0.05, 0.08, 0.02, 0.58], [-0.52, 0.32, 0.18, 0.5], [0.5, 0.28, -0.28, 0.55],
   [-0.3, 0.75, -0.3, 0.45], [0.3, 0.8, 0.32, 0.48], [0.05, 1.02, -0.05, 0.42],
 ].forEach(([x, y, z, r]) => {
   const geo = jitterGeo(new IcosahedronGeometry(r, 2), r * 0.16);
