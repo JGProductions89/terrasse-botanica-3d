@@ -62130,26 +62130,8 @@ grass.frustumCulled = false;
 world.add(grass);
 
 // ============================================================
-//  VIE : papillons, lucioles, étoiles, lune
+//  VIE : lucioles, étoiles, lune
 // ============================================================
-const butterflies = [];
-[[0xf2c14e, -2.4, 1.9, 1.25], [0xe58fb1, 1.6, 0.4, 0.95]].forEach(([col, cx, cz, r]) => {
-  const g = new Group();
-  const mat = new MeshBasicMaterial({ color: col, side: DoubleSide, transparent: true, opacity: 1 });
-  const wgL = new PlaneGeometry(0.095, 0.13);
-  wgL.translate(0.052, 0, 0);
-  const wgR = new PlaneGeometry(0.095, 0.13);
-  wgR.translate(-0.052, 0, 0);
-  const wl = new Mesh(wgL, mat);
-  const wr = new Mesh(wgR, mat);
-  wr.rotation.z = Math.PI;
-  const body = new Mesh(new CylinderGeometry(0.008, 0.011, 0.07, 6), new MeshBasicMaterial({ color: 0x3a3230 }));
-  body.rotation.x = Math.PI / 2;
-  g.add(wl, wr, body);
-  world.add(g);
-  butterflies.push({ g, wl, wr, mat, cx, cz, r, t: rand(0, 100), sp: rand(0.35, 0.55) });
-});
-
 const FF_N = 30;
 const ffBase = new Float32Array(FF_N * 3);
 const ffPhase = new Float32Array(FF_N);
@@ -62238,7 +62220,6 @@ function applyTime(h, opts = {}) {
   moon.visible = night > 0.02;
 
   ffMat.opacity = night * 0.95;
-  butterflies.forEach(b => { b.mat.opacity = MathUtils.clamp((sunUp - 0.3) / 0.45, 0, 1); });
 
   const lampOn = MathUtils.smoothstep(-Math.sin(elev), -0.08, 0.12);
   spotA.intensity = 46 * lampOn;
@@ -62442,22 +62423,6 @@ function animate() {
     });
     candleLight.intensity = state.lampOn * (1.5 + Math.sin(elapsed * 9.3) * 0.12);
   }
-
-  // papillons (jour)
-  butterflies.forEach(b => {
-    if (b.mat.opacity < 0.02) { b.g.visible = false; return; }
-    b.g.visible = true;
-    b.t += dt * b.sp * 6;
-    const x = b.cx + Math.cos(b.t * 0.35) * b.r;
-    const z = b.cz + Math.sin(b.t * 0.27) * b.r;
-    const y = 1.25 + Math.sin(b.t * 0.8) * 0.35;
-    const px = b.g.position.x, pz = b.g.position.z;
-    b.g.position.set(x, y, z);
-    b.g.rotation.y = Math.atan2(x - px, z - pz);
-    const flap = Math.sin(elapsed * 16) * 0.9 + 0.12;
-    b.wl.rotation.y = flap;
-    b.wr.rotation.y = Math.PI - flap;
-  });
 
   // lucioles (nuit)
   if (ffMat.opacity > 0.02) {
