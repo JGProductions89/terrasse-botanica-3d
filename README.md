@@ -11,6 +11,10 @@ Aucune installation nécessaire : ouvrez simplement [`index.html`](index.html) d
 ## ✨ Fonctionnalités
 
 - 🕐 Cycle jour/nuit réglable (curseur + préréglages)
+- 🌫️ **GTAO** (ambient occlusion écran) + denoise Poisson, en qualité Haute
+- 🌑 Ombres 4K (4096²) en qualité Haute, 2048² en Perf
+- 🎨 Color grading cinématographique (ombres bleutées / lumières chaudes, renforcé la nuit)
+- 🕯️ Objets d'ambiance : bouteille, verres, bougies scintillantes, lanterne, LED sous les jardinières
 - 💨 Vent animé sur la végétation
 - 📷 Capture d'écran en un clic
 - ⚡ Qualité Haute / Perf
