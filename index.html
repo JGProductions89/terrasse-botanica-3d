@@ -57656,6 +57656,8 @@ class GTAOPass extends Pass {
 
 			if ( object.isPoints || object.isLine ) object.visible = false;
 
+			if ( object.userData && object.userData.noGTAO ) object.visible = false;
+
 		} );
 
 	}
@@ -61804,6 +61806,7 @@ tree.add(crown);
 ].forEach(([x, y, z, r]) => {
   const geo = jitterGeo(new IcosahedronGeometry(r, 2), r * 0.16);
   const cl = new Mesh(geo, matLeaf);
+  cl.userData.noGTAO = true;
   cl.position.set(x, y, z);
   cl.castShadow = true;
   crown.add(cl);
@@ -61929,6 +61932,7 @@ const matShrub = matLeaf.clone();
 matShrub.color = new Color(0xa9bd8c);
 [[-5.35, 0.38, -1.3, 0.42], [-5.7, 0.3, 0.55, 0.32], [-5.15, 0.33, 2.3, 0.36], [-4.9, 0.26, -2.2, 0.28]].forEach(([x, y, z, r]) => {
   const sh = new Mesh(jitterGeo(new IcosahedronGeometry(r, 2), r * 0.18), matShrub);
+  sh.userData.noGTAO = true;
   sh.position.set(x, y + r * 0.55, z);
   sh.castShadow = true;
   world.add(sh);
@@ -61963,6 +61967,7 @@ for (let i = 0; i < 14; i++) {
   const u0 = rand(0.05, 0.85), v0 = rand(0.05, 0.85);
   for (let k = 0; k < uv.count; k++) uv.setXY(k, u0 + uv.getX(k) * 0.1, v0 + uv.getY(k) * 0.1);
   const leaf = new Mesh(g, matLeaf);
+  leaf.userData.noGTAO = true;
   let lx = rand(-3.9, 3.9), lz = rand(-2.3, 2.3);
   if (Math.abs(lx + 0.15) < 1.7 && Math.abs(lz + 0.05) < 1.3) { lx = 2.4; lz = 1.6; }
   leaf.rotation.set(-Math.PI / 2 + rand(-0.15, 0.15), 0, rand(0, 6.28));
